@@ -14,10 +14,16 @@ def generate_launch_description():
 
     is_servo_pub_tf_arg = DeclareLaunchArgument('is_servo_pub_tf', default_value='true',  choices=['true', 'false'], description='Choose to let the onboard servo publish TF or the ZED X publish TF.')
     is_skip_servo_arg   = DeclareLaunchArgument('is_skip_servo',   default_value='false', choices=['true', 'false'], description='Whether to skip launching the servo control node.')
+    namespace_arg       = DeclareLaunchArgument('namespace',       default_value='',      description='Namespace passed through to the ZED wrapper launch.')
+    # camera_name_arg     = DeclareLaunchArgument('camera_name',     default_value='zed',   description='Camera name passed through to the ZED wrapper launch.')
+    # node_name_arg       = DeclareLaunchArgument('node_name',       default_value='zed_node', description='Node name passed through to the ZED wrapper launch.')
 
     for action in [
         is_servo_pub_tf_arg,
         is_skip_servo_arg,
+        namespace_arg,
+        # camera_name_arg,
+        # node_name_arg,
     ]:
         ld.add_action(action)
 
@@ -38,6 +44,9 @@ def generate_launch_description():
         PythonLaunchDescriptionSource(zed_wrapper_launch_path),
         launch_arguments={
             'camera_model':   'zedx',
+            'namespace':      LaunchConfiguration('namespace'),
+            # 'camera_name':    LaunchConfiguration('camera_name'),
+            # 'node_name':      LaunchConfiguration('node_name'),
             'publish_tf':     is_zed_publish_tf,
             'publish_map_tf': 'true',
             'publish_imu_tf': 'false',
